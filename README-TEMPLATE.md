@@ -1,3 +1,14 @@
+<!--
+##
+# (c) 2021-2026
+#     Cloud Ops Works LLC - https://cloudops.works/
+#     Find us on:
+#       GitHub: https://github.com/cloudopsworks
+#       WebSite: https://cloudops.works
+#     Distributed Under Apache v2.0 License
+#
+-->
+
 # Rust Application Template
 
 ## Agent command policy
@@ -328,10 +339,17 @@ Typical examples:
 - `BOT_TOKEN`
 - `BUILD_AWS_ACCESS_KEY_ID` / `BUILD_AWS_SECRET_ACCESS_KEY`
 - `DEPLOYMENT_AWS_ACCESS_KEY_ID` / `DEPLOYMENT_AWS_SECRET_ACCESS_KEY`
-- `BUILD_GCP_CREDENTIALS` / `DEPLOY_GCP_CREDENTIALS`
+- `BUILD_GCP_CREDENTIALS` — GCP authentication for container registry publication in the main and PR workflows.
+- `DEPLOY_GCP_CREDENTIALS` — GCP authentication for deployment, environment destroy, and unlock. The non-native PR preview job also exports it as `GOOGLE_CREDENTIALS`.
+- `PREVIEW_GCP_CREDENTIALS` — GCP authentication for preview deployment and PR-close preview cleanup.
 - `BUILD_AZURE_SERVICE_ID` / `BUILD_AZURE_SERVICE_SECRET`
 - `DEPLOYMENT_AZURE_SERVICE_ID` / `DEPLOYMENT_AZURE_SERVICE_SECRET`
 - runner, registry, region, and state configuration variables
+
+The caller passes the GitHub deployment secret as `gcp_credentials` to reusable
+workflows and Blueprint actions. `gcp_credentials` and `GOOGLE_CREDENTIALS`
+are a reusable workflow secret or action input and an environment variable,
+respectively, not additional repository secret names.
 
 Review the `with:` and `secrets:` blocks in the workflow files and align your repository settings before enabling deployments.
 
